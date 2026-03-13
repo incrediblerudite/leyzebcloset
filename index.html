@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="LeyzebCloset - Premium African-inspired fashion for women who want to feel confident, stylish, and unforgettable. Shop dresses, jumpsuits, and custom tailoring in Nairobi, Kenya." />
+    <meta name="keywords" content="African fashion, dresses, jumpsuits, women's clothing, Nairobi fashion, custom tailoring, LeyzebCloset" />
+    <meta name="author" content="LeyzebCloset Fashion House" />
+    <meta name="theme-color" content="#D13B5D" />
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="LeyzebCloset - Style, Tailored for You" />
+    <meta property="og:description" content="Premium African-inspired fashion for women who want to feel confident and stylish. Shop our curated collection today!" />
+    <meta property="og:image" content="./images/logo.png" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LeyzebCloset - Style, Tailored for You" />
+    <meta name="twitter:description" content="Premium African-inspired fashion for women who want to feel confident and stylish." />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./images/logo.png" />
+    <link rel="apple-touch-icon" href="./images/logo.png" />
+    
+    <title>LeyzebCloset - Style, Tailored for You</title>
+    
+    <!-- Netlify Identity -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <script type="module" crossorigin src="./assets/index-DS_4c5HM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-PSnAEBdp.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Netlify Identity redirect handling
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on("init", user => {
+          if (!user) {
+            window.netlifyIdentity.on("login", () => {
+              document.location.href = "/admin/";
+            });
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

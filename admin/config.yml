@@ -1,0 +1,74 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "products"
+    label: "Products"
+    folder: "src/data/products"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Product ID", name: "id", widget: "string", required: true }
+      - { label: "Product Name", name: "name", widget: "string", required: true }
+      - { label: "Price (KSh)", name: "price", widget: "number", required: true, value_type: "int" }
+      - { label: "Category", name: "category", widget: "select", options: ["Dresses", "Sets", "Jump Suits", "Tops", "Bottoms", "Accessories"], required: true }
+      - { label: "Main Image", name: "image", widget: "image", required: true }
+      - { label: "Additional Images", name: "images", widget: "list", field: { label: "Image", name: "image", widget: "image" }, required: false }
+      - { label: "Description", name: "description", widget: "text", required: true }
+      - { label: "Available Sizes", name: "sizes", widget: "list", field: { label: "Size", name: "size", widget: "string" }, default: ["XS", "S", "M", "L", "XL"] }
+      - { label: "New Arrival", name: "isNew", widget: "boolean", default: false }
+      - { label: "Featured", name: "isFeatured", widget: "boolean", default: false }
+
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - file: "src/data/site-settings.json"
+        label: "General Settings"
+        fields:
+          - { label: "Site Title", name: "title", widget: "string", default: "LeyzebCloset" }
+          - { label: "Tagline", name: "tagline", widget: "string", default: "Style, Tailored for You" }
+          - { label: "Logo", name: "logo", widget: "image" }
+          - { label: "White Logo", name: "whiteLogo", widget: "image" }
+          - label: "Contact Information"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Phone", name: "phone", widget: "string", default: "+254 799 951 605" }
+              - { label: "Email", name: "email", widget: "string", default: "leyzebcloset@gmail.com" }
+              - { label: "Address", name: "address", widget: "text" }
+              - { label: "Working Hours", name: "hours", widget: "string", default: "Mon - Sat: 9:00 AM - 6:00 PM" }
+              - { label: "WhatsApp Number", name: "whatsapp", widget: "string", default: "254799951605" }
+          - label: "Social Media"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "Instagram", name: "instagram", widget: "string" }
+              - { label: "Facebook", name: "facebook", widget: "string" }
+              - { label: "Twitter", name: "twitter", widget: "string" }
+              - { label: "YouTube", name: "youtube", widget: "string" }
+
+  - name: "hero"
+    label: "Hero Section"
+    files:
+      - file: "src/data/hero-content.json"
+        label: "Hero Content"
+        fields:
+          - { label: "Headline", name: "headline", widget: "string", default: "Style, Tailored for You" }
+          - { label: "CTA Text", name: "ctaText", widget: "string", default: "Explore the Collection" }
+          - { label: "Left Image", name: "leftImage", widget: "image" }
+          - { label: "Right Image", name: "rightImage", widget: "image" }
+
+  - name: "about"
+    label: "About Section"
+    files:
+      - file: "src/data/about-content.json"
+        label: "About Content"
+        fields:
+          - { label: "Title", name: "title", widget: "string", default: "Let's Create Together" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Mission Statement", name: "mission", widget: "text" }
+          - { label: "Story Image", name: "storyImage", widget: "image" }
